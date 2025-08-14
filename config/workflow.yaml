@@ -1,0 +1,22 @@
+report_type: income_statement
+data_source: quickbooks
+destination: sql_server
+visualization: power_bi
+
+steps:
+  - extract
+  - transform
+  - load
+  - report
+
+parameters:
+  extract:
+    date_range: "2025-01-01 to 2025-12-31"
+    format: csv
+  transform:
+    clean_nulls: true
+    normalize: true
+  load:
+    table_name: [insert table name]
+  report:
+    template: standard
